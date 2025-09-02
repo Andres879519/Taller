@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Solicitud de Soporte Técnico</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .form-container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    label {
+      font-weight: bold;
+      margin-top: 10px;
+      display: block;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      background: #007BFF;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Solicitud de Soporte Técnico</h2>
+    <form id="supportForm" action="servidor.php" method="POST">
+      <label for="nombre">Nombre completo:</label>
+      <input type="text" id="nombre" name="nombre" maxlength="20" required>
+      <p id="errorNombre" class="error"></p>
+
+      <label for="correo">Correo electrónico:</label>
+      <input type="email" id="correo" name="correo" required>
+      <p id="errorCorreo" class="error"></p>
+
+      <label for="problema">Tipo de problema:</label>
+      <select id="problema" name="problema" required>
+        <option value="">Seleccione...</option>
+        <option value="hardware">Hardware</option>
+        <option value="software">Software</option>
+        <option value="red">Red/Internet</option>
+      </select>
+      <p id="errorProblema" class="error"></p>
+
+      <label for="descripcion">Descripción del problema:</label>
+      <textarea id="descripcion" name="descripcion" maxlength="200" required></textarea>
+      <p id="errorDescripcion" class="error"></p>
+
+      <button type="submit">Enviar Solicitud</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("supportForm").addEventListener("submit", function(event) {
+      let valid = true;
+
+      // Validar nombre
+      const nombre = document.getElementById("nombre").value.trim();
+      if (nombre === "" || nombre.length > 20) {
+        document.getElementById("errorNombre").textContent = "El nombre es obligatorio y debe tener máximo 20 caracteres.";
+        valid = false;
+      } else {
+        document.getElementById("errorNombre").textContent = "";
+      }
+
+      // Validar correo
+      const correo = document.getElementById("correo").value.trim();
+      if (correo === "") {
+        document.getElementById("errorCorreo").textContent = "El correo es obligatorio.";
+        valid = false;
+      } else {
+        document.getElementById("errorCorreo").textContent = "";
+      }
+
+      // Validar tipo de problema
+      const problema = document.getElementById("problema").value;
+      if (problema === "") {
+        document.getElementById("errorProblema").textContent = "Seleccione un tipo de problema.";
+        valid = false;
+      } else {
+        document.getElementById("errorProblema").textContent = "";
+      }
+
+      // Validar descripción
+      const descripcion = document.getElementById("descripcion").value.trim();
+      if (descripcion === "" || descripcion.length > 200) {
+        document.getElementById("errorDescripcion").textContent = "La descripción es obligatoria y debe tener máximo 200 caracteres.";
+        valid = false;
+      } else {
+        document.getElementById("errorDescripcion").textContent = "";
+      }
+
+      if (!valid) {
+        event.preventDefault(); // Evita enviar si hay errores
+      }
+    });
+  </script>
+</body>
+</html>
